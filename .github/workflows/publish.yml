@@ -96,12 +96,16 @@ jobs:
              First run offers to create a Desktop shortcut - use that from then on.
              After that, each launch shows a UI scale slider ("Don't ask again" skips it).
 
-          LOGGING IN:
-          Jagex account: in RuneLite, click the "Jagex Accounts" button in the
-          right-hand sidebar > Add Jagex Account > sign in in the window that opens.
-          Then pick your character and click Play Now. You only sign in once;
-          after that just pick your character and click Play Now.
-          Legacy account: log in with username and password as normal.
+          LOGGING IN (Jagex account, one-time setup):
+          1. Close RuneLite. Start menu > "RuneLite (configure)".
+          2. In "Client arguments" add:  --insecure-write-credentials   then Save.
+          3. Launch RuneLite once from the Jagex Launcher, then close it.
+             Your login is saved to %USERPROFILE%\.runelite\credentials.properties
+          4. Launch with your companion shortcut - it logs in with the saved login.
+          To switch characters, repeat step 3 with the other character selected.
+          KEEP credentials.properties PRIVATE - it logs into your account without a
+          password. To revoke it, delete the file and end your sessions on runescape.com.
+          Legacy (non-Jagex) account: just log in with username/password as normal.
 
           YOUR RUNELITE SETTINGS:
           This uses the same settings as your normal RuneLite (%USERPROFILE%\.runelite),
