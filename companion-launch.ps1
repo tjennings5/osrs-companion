@@ -1,14 +1,33 @@
 # OSRS Companion portable launcher.
 # Checks GitHub for plugin updates, shows a settings UI, then launches RuneLite.
 # This file is a template - build-package.ps1 stamps in the GitHub repo and copies
-# it to dist\launch.ps1. Do not run this file directly; run dist\launch.bat instead.
+# it to dist\launch.ps1. Do not run this file directly; run "dist\RuneLite (Extra Plugins).bat" instead.
 
 $githubRepo   = "__GITHUB_REPO__"   # stamped by build-package.ps1
 $scriptDir    = $PSScriptRoot
 $jarPath      = "$scriptDir\extra-plugins.jar"
 $versionFile  = "$scriptDir\version.txt"
-$configPath   = "$env:USERPROFILE\.runelite\profiles2\default-0.properties"
+$profilesDir  = "$env:USERPROFILE\.runelite\profiles2"
 $settingsFile = "$scriptDir\launcher-settings.txt"
+
+# --- Find the active RuneLite profile's config file ---
+# RuneLite names each profile's file "<name>-<id>.properties", and the id is
+# random on most installs, so read profiles.json for the active profile rather
+# than assuming default-0. Falls back to default-0 if the file can't be read.
+function Get-ActiveConfigPath {
+    $fallback = Join-Path $profilesDir 'default-0.properties'
+    $json = Join-Path $profilesDir 'profiles.json'
+    if (-not (Test-Path $json)) { return $fallback }
+    try {
+        $profiles = @((Get-Content $json -Raw | ConvertFrom-Json).profiles)
+        $active = $profiles | Where-Object { $_.active -and -not $_.name.StartsWith('$') } | Select-Object -First 1
+        if (-not $active) { return $fallback }
+        $path = Join-Path $profilesDir ("{0}-{1}.properties" -f $active.name, $active.id)
+        if (Test-Path $path) { return $path }
+    } catch {}
+    return $fallback
+}
+$configPath   = Get-ActiveConfigPath
 
 # --- Load saved launcher settings ---
 $uiScale   = "2.0"
@@ -355,14 +374,14 @@ function Backup-Config {
 
         $newHash = (Get-FileHash $configPath -Algorithm SHA256).Hash
         if ($existing.Count -gt 0) {
-            $prev = Join-Path $existing[0].FullName 'default-0.properties'
+            $prev = Join-Path $existing[0].FullName (Split-Path $configPath -Leaf)
             if ((Test-Path $prev) -and (Get-FileHash $prev -Algorithm SHA256).Hash -eq $newHash) { return }
         }
 
         $stamp  = Get-Date -Format 'yyyyMMdd-HHmmss'
         $target = Join-Path $backupRoot $stamp
         New-Item -ItemType Directory -Force -Path $target | Out-Null
-        Copy-Item $configPath (Join-Path $target 'default-0.properties') -Force
+        Copy-Item $configPath (Join-Path $target (Split-Path $configPath -Leaf)) -Force
 
         $good = @(Get-ChildItem $backupRoot -Directory | Sort-Object Name -Descending)
         if ($good.Count -gt 10) {

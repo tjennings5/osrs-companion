@@ -122,7 +122,7 @@ gh release create $version `
     "$zipPath#osrs-companion-setup.zip" `
     --repo $Repo `
     --title "OSRS Companion $version" `
-    --notes "Download **osrs-companion-setup.zip**, extract it anywhere, and double-click **launch.bat**.
+    --notes "Download **osrs-companion-setup.zip**, extract it anywhere, and double-click **RuneLite (Extra Plugins).bat**.
 
 Already set up? Your launcher will auto-download this update on next launch. Nothing to do." `
     --latest
