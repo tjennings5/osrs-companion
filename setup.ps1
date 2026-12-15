@@ -1,5 +1,5 @@
 # setup.ps1 - First-time setup for OSRS Companion.
-# Creates shortcuts. Run this once after extracting the zip. Use launch.ps1 / launch.bat to start normally.
+# Creates shortcuts. Run this once after extracting the zip. Use "RuneLite (Extra Plugins).bat" to start normally.
 
 $scriptDir  = $PSScriptRoot
 $launchPs1  = "$scriptDir\launch.ps1"

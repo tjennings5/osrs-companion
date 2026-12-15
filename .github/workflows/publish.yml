@@ -87,12 +87,28 @@ jobs:
           =======================
 
           GETTING STARTED:
-          1. Install RuneLite from https://runelite.net and launch it at least once.
-          2. Put this folder anywhere you like - it stays here permanently.
+          1. Install RuneLite from https://runelite.net and log in with it once
+             (skip this if you already play on RuneLite).
+          2. Keep this folder somewhere permanent, e.g. Documents\OSRS Companion.
+             Don't run it from inside the zip.
           3. Double-click "RuneLite (Extra Plugins).bat".
-             First run shows a setup screen to create a Desktop shortcut.
-             After that it goes straight to the launcher every time.
-          4. To pin to taskbar: right-click the Desktop shortcut, select Pin to taskbar.
+             If Windows says "Windows protected your PC": More info > Run anyway.
+             First run offers to create a Desktop shortcut - use that from then on.
+             After that, each launch shows a UI scale slider ("Don't ask again" skips it).
+
+          LOGGING IN:
+          Jagex account: in RuneLite, click the "Jagex Accounts" button in the
+          right-hand sidebar > Add Jagex Account > sign in in the window that opens.
+          Then pick your character and click Play Now. You only sign in once;
+          after that just pick your character and click Play Now.
+          Legacy account: log in with username and password as normal.
+
+          YOUR RUNELITE SETTINGS:
+          This uses the same settings as your normal RuneLite (%USERPROFILE%\.runelite),
+          so your plugin config, Plugin Hub plugins and profiles carry over.
+          Backups of your settings are saved to Documents\osrs-companion-backups
+          before each launch and after RuneLite closes (last 10 kept).
+          Don't run this and normal RuneLite at the same time.
 
           PLUGINS INCLUDED:
             Farm Run Guide, Drop Highlighter, Cerberus Helper,
@@ -100,16 +116,13 @@ jobs:
             Sailing Steering Arrow, Spawn Timer, Doom Helper,
             Wardens Helper, Cursor Lock
 
-          AUTO-UPDATES:
-          The launcher checks for plugin updates every time you start it.
-          If a new version is available it downloads silently before launching.
-          You never need a new zip - just keep using the same shortcut.
+          UPDATES:
+          The launcher checks for updates every time you start it and downloads
+          them before launching. You never need a new zip.
+          If login fails right after a game update, wait a few hours and launch
+          again - a rebuilt version is published automatically.
 
-          If login fails after a game update: launch RuneLite normally once
-          (it will update itself), then use your shortcut as usual.
-
-          DISPLAY SCALE:
-          Default scale is 2.0 (HiDPI). Adjust with the slider in the launcher.
+          Full guide: https://github.com/${GITHUB_REPOSITORY}#setup
           TXT
 
       - name: Zip package
