@@ -46,19 +46,27 @@ Double-click **`RuneLite (Extra Plugins).bat`**.
 
 ### 5. Log in
 
-The companion runs RuneLite in developer mode, which logs in a little differently from the Jagex Launcher.
+The companion runs RuneLite in developer mode, which can't log in through the Jagex Launcher directly. Instead, you have RuneLite save your Jagex account login to a file on your PC once, and the companion uses that file.
 
-**Jagex account (most players):**
+**Jagex account (most players), one-time setup:**
 
-1. Once RuneLite opens, click the **Jagex Accounts** button in the right-hand sidebar.
-2. Click **Add Jagex Account** and sign in through the Jagex window that pops up.
-3. Your characters appear in the sidebar. Select the one you want, then click **Play Now** on the login screen.
+1. Close RuneLite if it's open.
+2. Open the Start menu and run **RuneLite (configure)**.
+3. In **Client arguments**, add:
+   ```
+   --insecure-write-credentials
+   ```
+   then click **Save**.
+4. Open the **Jagex Launcher** and launch RuneLite from it as normal, then close RuneLite. RuneLite saves your login to `%USERPROFILE%\.runelite\credentials.properties`.
+5. Launch the companion with your shortcut. It logs in with the saved login.
 
-After the first time, just select your character and click **Play Now**. The login is remembered between launches.
+Optionally, go back into **RuneLite (configure)** afterwards and remove the argument. The saved file keeps working either way.
 
-**Old-style (legacy) account:** log in with your username and password on the login screen, like normal.
+The saved login is for the character you picked in the Jagex Launcher. To switch characters, repeat step 4 with the other character selected.
 
-You don't need to edit any RuneLite launcher arguments or create a `credentials.properties` file. That was the old method; if you have a `.runelite\credentials.properties` left over from it, RuneLite recommends deleting it.
+> **Keep `credentials.properties` private.** It lets anyone who has it log in to your account without a password. Never share it or put it in a shared/synced folder. To revoke it, delete the file and end your sessions from your account settings on runescape.com.
+
+**Old-style (legacy) account:** no setup needed; log in with your username and password on the login screen, like normal.
 
 ## Your RuneLite settings
 
@@ -83,7 +91,7 @@ The companion uses the **same RuneLite settings folder** as your normal RuneLite
 |---|---|
 | No `.bat` file in the folder | You downloaded the source code. Get `osrs-companion-setup.zip` from [Releases](../../releases/latest). |
 | "Java not found" | Install RuneLite (step 1) and launch it once. |
-| Can't log in with a Jagex account | Use the **Jagex Accounts** sidebar panel (step 5). The Jagex Launcher's login doesn't carry over to this client. |
+| Can't log in with a Jagex account | Do the one-time setup in step 5 so `credentials.properties` exists. If it stopped working, delete the file and repeat step 4. |
 | Login fails after a game update | See **Game updates** above. |
 | "RuneLite is still running" | Close the other RuneLite window (check the system tray), then launch again. |
 | Update problems | See `update.log` in the companion folder. |
