@@ -115,6 +115,7 @@ jobs:
       - name: Zip package
         run: |
           set -euo pipefail
+          rm -f osrs-companion-setup.zip
           cd dist
           zip -r ../osrs-companion-setup.zip .
 
@@ -136,7 +137,7 @@ jobs:
             osrs-companion-setup.zip \
             --repo "${{ github.repository }}" \
             --title "OSRS Companion $VERSION" \
-            --notes "Download **osrs-companion-setup.zip**, extract it anywhere, and double-click **launch.bat**.
+            --notes "Download **osrs-companion-setup.zip**, extract it anywhere, and double-click **RuneLite (Extra Plugins).bat**.
 
           Already set up? Your launcher will auto-download this update on next launch. Nothing to do.
 

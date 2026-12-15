@@ -17,3 +17,6 @@ dist/
 # Per-machine flag files written by the launcher
 .shortcut-created
 launcher-settings.txt
+
+# Release package (built by CI / build-package.ps1, never committed)
+*.zip
