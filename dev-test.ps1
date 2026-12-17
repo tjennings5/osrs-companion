@@ -74,7 +74,7 @@ if (Test-Path $configPath) {
         foreach ($key in @('osrsmcpbridgeplugin', 'cerberushelperplugin', 'araxxorhelperplugin',
                            'drophighlighterplugin', 'kalphiteflinchplugin', 'farmrunplugin',
                            'sailingsteeringplugin', 'spawntimerplugin', 'doomhelperplugin',
-                           'wardenshelperplugin', 'cursorlockplugin')) {
+                           'wardenshelperplugin', 'cursorlockplugin', 'blowpipedartsplugin')) {
             if ($content -match "runelite\.$key=") {
                 $content = $content -replace "runelite\.$key=\w+", "runelite.$key=true"
             } else {
