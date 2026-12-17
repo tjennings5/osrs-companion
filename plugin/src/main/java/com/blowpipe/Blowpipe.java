@@ -58,8 +58,13 @@ enum Blowpipe
 		return EMPTY_BY_ID.get(itemId);
 	}
 
-	String configKey()
+	String typeKey()
 	{
 		return "dart_" + name().toLowerCase();
+	}
+
+	String countKey()
+	{
+		return "count_" + name().toLowerCase();
 	}
 }

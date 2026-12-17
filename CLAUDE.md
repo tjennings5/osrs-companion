@@ -49,7 +49,7 @@ osrs-companion/
       com/doom/           # DoomHelperPlugin — Doom of Mokhaiotl prompts/timers + fight recorder (.runelite/doom-helper/recordings)
       com/wardens/        # WardensHelperPlugin — ToA Wardens: highlights tiles falling boulders and enrage lightning will hit
       com/cursorlock/     # CursorLockPlugin — hotkey (Ctrl+L) confines the mouse to the RuneLite window via Win32 ClipCursor
-      com/blowpipe/       # BlowpipeDartsPlugin — labels each blowpipe (toxic/drygore/camphor/ironwood/rosewood) with its loaded dart type
+      com/blowpipe/       # BlowpipeDartsPlugin — dart count on each blowpipe (toxic/drygore/camphor/ironwood/rosewood), coloured by dart type
       com/combat/         # Shared combat utilities (AttackClock, HealthBar, XpDamage)
     src/test/java/com/bridge/
       OsrsMcpBridgePluginTest.java  # Dev entrypoint: loads all plugins via ExternalPluginManager
