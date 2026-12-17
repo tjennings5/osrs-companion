@@ -11,7 +11,8 @@ import net.runelite.client.ui.overlay.WidgetItemOverlay;
 import net.runelite.client.ui.overlay.components.TextComponent;
 
 /**
- * Writes the dart type along the bottom of each blowpipe in the inventory, equipment and bank.
+ * Writes the number of darts along the bottom of each blowpipe in the inventory, equipment and
+ * bank, in the colour of the dart type.
  * The top-left corner is left alone, which is where the game draws its own charge text.
  */
 class BlowpipeDartsOverlay extends WidgetItemOverlay
@@ -42,8 +43,8 @@ class BlowpipeDartsOverlay extends WidgetItemOverlay
 
 		String label;
 		Color color;
-		DartType dart = plugin.getDart(blowpipe);
-		if (dart == null)
+		Loadout loadout = plugin.getLoadout(blowpipe);
+		if (loadout == null)
 		{
 			if (!config.showUnknown())
 			{
@@ -54,12 +55,12 @@ class BlowpipeDartsOverlay extends WidgetItemOverlay
 		}
 		else
 		{
-			if (dart == DartType.NONE && !config.showEmpty())
+			if (loadout.getType() == DartType.NONE && !config.showEmpty())
 			{
 				return;
 			}
-			label = dart.label;
-			color = dart.color;
+			label = loadout.getCount() == null ? "?" : formatCount(loadout.getCount());
+			color = loadout.getType().color;
 		}
 
 		graphics.setFont(FontManager.getRunescapeSmallFont());
@@ -69,5 +70,21 @@ class BlowpipeDartsOverlay extends WidgetItemOverlay
 		text.setColor(color);
 		text.setPosition(new Point(bounds.x - 1, bounds.y + bounds.height - 1));
 		text.render(graphics);
+	}
+
+	/** 937, 1.2k, 16k - rounded down so it never shows more darts than there are. */
+	static String formatCount(float count)
+	{
+		int darts = Math.round(count);
+		if (darts < 1000)
+		{
+			return Integer.toString(darts);
+		}
+		if (darts < 10000)
+		{
+			int tenths = darts / 100;
+			return tenths % 10 == 0 ? (tenths / 10) + "k" : (tenths / 10) + "." + (tenths % 10) + "k";
+		}
+		return (darts / 1000) + "k";
 	}
 }
