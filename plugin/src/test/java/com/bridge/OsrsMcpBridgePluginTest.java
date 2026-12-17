@@ -2,6 +2,7 @@ package com.bridge;
 
 import com.dropHighlighter.DropHighlighterPlugin;
 import com.araxxor.AraxxorHelperPlugin;
+import com.blowpipe.BlowpipeDartsPlugin;
 import com.cerberus.CerberusHelperPlugin;
 import com.cursorlock.CursorLockPlugin;
 import com.doom.DoomHelperPlugin;
@@ -28,7 +29,8 @@ public class OsrsMcpBridgePluginTest
 			SpawnTimerPlugin.class,
 			DoomHelperPlugin.class,
 			WardensHelperPlugin.class,
-			CursorLockPlugin.class);
+			CursorLockPlugin.class,
+			BlowpipeDartsPlugin.class);
 		RuneLite.main(args);
 	}
 }
