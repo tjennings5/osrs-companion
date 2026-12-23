@@ -224,7 +224,7 @@ if ($isFirstRun) {
         try {
             $runeliteExe = "$env:LOCALAPPDATA\RuneLite\RuneLite.exe"
             $shell = New-Object -ComObject WScript.Shell
-            $lnk   = $shell.CreateShortcut("$env:USERPROFILE\Desktop\OSRS Companion.lnk")
+            $lnk   = $shell.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\OSRS Companion.lnk")
             $lnk.TargetPath       = "powershell.exe"
             $lnk.Arguments        = "-NoProfile -ExecutionPolicy Bypass -File `"$scriptDir\launch.ps1`""
             $lnk.WorkingDirectory = $scriptDir
