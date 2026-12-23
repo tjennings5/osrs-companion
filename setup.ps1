@@ -111,7 +111,7 @@ $btnInstall.Add_Click({
     if ($chkDesktop.Checked) {
         try {
             $shell = New-Object -ComObject WScript.Shell
-            $lnk   = $shell.CreateShortcut("$env:USERPROFILE\Desktop\RuneLite (Extra Plugins).lnk")
+            $lnk   = $shell.CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\RuneLite (Extra Plugins).lnk")
             $lnk.TargetPath       = "powershell.exe"
             $lnk.Arguments        = "-NoProfile -ExecutionPolicy Bypass -File `"$launchPs1`""
             $lnk.WorkingDirectory = $scriptDir
