@@ -50,6 +50,7 @@ osrs-companion/
       com/wardens/        # WardensHelperPlugin — ToA Wardens: highlights tiles falling boulders and enrage lightning will hit
       com/cursorlock/     # CursorLockPlugin — hotkey (Ctrl+L) confines the mouse to the RuneLite window via Win32 ClipCursor
       com/blowpipe/       # BlowpipeDartsPlugin — dart count on each blowpipe (toxic/drygore/camphor/ironwood/rosewood), coloured by dart type
+      com/maggotking/     # MaggotKingHelperPlugin — Maggot King: icon for last protection prayer (magic/missiles), highlights falling carrion shadows
       com/combat/         # Shared combat utilities (AttackClock, HealthBar, XpDamage)
     src/test/java/com/bridge/
       OsrsMcpBridgePluginTest.java  # Dev entrypoint: loads all plugins via ExternalPluginManager
@@ -177,6 +178,7 @@ Plugin enabled states are forced to `true` in the RuneLite config before each la
 - `runelite.wardenshelperplugin`
 - `runelite.cursorlockplugin`
 - `runelite.blowpipedartsplugin`
+- `runelite.maggotkinghelperplugin`
 
 ---
 

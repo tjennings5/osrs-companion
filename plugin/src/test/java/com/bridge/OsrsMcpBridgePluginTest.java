@@ -8,6 +8,7 @@ import com.cursorlock.CursorLockPlugin;
 import com.doom.DoomHelperPlugin;
 import com.farmrun.FarmRunPlugin;
 import com.kalphite.KalphiteFlinchPlugin;
+import com.maggotking.MaggotKingHelperPlugin;
 import com.sailing.SailingSteeringPlugin;
 import com.spawntimer.SpawnTimerPlugin;
 import com.wardens.WardensHelperPlugin;
@@ -30,7 +31,8 @@ public class OsrsMcpBridgePluginTest
 			DoomHelperPlugin.class,
 			WardensHelperPlugin.class,
 			CursorLockPlugin.class,
-			BlowpipeDartsPlugin.class);
+			BlowpipeDartsPlugin.class,
+			MaggotKingHelperPlugin.class);
 		RuneLite.main(args);
 	}
 }
