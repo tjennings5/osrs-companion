@@ -58,7 +58,7 @@ osrs-companion/
     RuneLite (Extra Plugins).bat
     launch.ps1            # Stamped from companion-launch.ps1 (GITHUB_REPO filled in)
     extra-plugins.jar     # Fat JAR built by shadowJar (all plugin classes + deps)
-    version.txt           # Current version tag (e.g. v20250831-1430)
+    version.txt           # Current version tag (e.g. v20250831-143005)
 ```
 
 ---
@@ -105,7 +105,9 @@ All work (plugin changes, launcher changes, CLAUDE.md updates) goes on a feature
 1. Builds `extra-plugins.jar` via `./gradlew shadowJar` (JDK 17, no WSL needed in CI)
 2. Assembles `dist\` (jar, `version.txt`, `launch.ps1` stamped from `companion-launch.ps1`, the `.bat`, `README.txt`)
 3. Zips it to `osrs-companion-setup.zip`
-4. Publishes a GitHub release (tag `vYYYYMMDD-HHMM`) via `gh release create`, marked `--latest`
+4. Publishes a GitHub release (tag `vYYYYMMDD-HHMMSS`) via `gh release create`, marked `--latest`
+
+Release runs share a `concurrency` group, so merges made close together publish one after another rather than racing. (Two merges in the same minute once produced the same `HHMM` tag and the second publish failed with "tag_name already exists".)
 
 **Every 6 hours** (and on manual `workflow_dispatch`) the same workflow checks the latest RuneLite client release on repo.runelite.net. If the latest GitHub release's notes don't already say `RuneLite client: <that version>`, it rebuilds and publishes. This matters because the JAR bundles the RuneLite client current at build time; after a game update an old build fails login with `error_game_js5connect_outofdate`, and a rebuild is the fix.
 

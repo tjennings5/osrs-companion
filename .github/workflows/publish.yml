@@ -16,6 +16,13 @@ on:
 permissions:
   contents: write
 
+# Release runs (push/schedule/dispatch) share one queue so two merges close together
+# can't race: the second waits for the first to finish instead of both publishing at
+# once. PR runs only build, so each PR gets its own group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'release' }}
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -67,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          VERSION="v$(date -u +%Y%m%d-%H%M)"
+          VERSION="v$(date -u +%Y%m%d-%H%M%S)"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
           mkdir -p dist

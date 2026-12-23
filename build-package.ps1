@@ -23,7 +23,7 @@ $winPluginDir  = "$PSScriptRoot\plugin"
 $driveLetter   = $winPluginDir.Substring(0, 1).ToLower()
 $wslProjectDir = '/mnt/' + $driveLetter + '/' + $winPluginDir.Substring(3).Replace('\', '/')
 $distDir       = "$PSScriptRoot\dist"
-$version       = "v" + (Get-Date -Format 'yyyyMMdd-HHmm')
+$version       = "v" + (Get-Date -Format 'yyyyMMdd-HHmmss')
 
 # --- Build fat JAR via existing shadowJar task ---
 Write-Host "Building fat JAR (version $version)..."
