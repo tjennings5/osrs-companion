@@ -47,7 +47,7 @@ osrs-companion/
       com/kalphite/       # KalphiteFlinchPlugin
       com/spawntimer/     # SpawnTimerPlugin — ctrl+right-click NPC spawn point timers
       com/doom/           # DoomHelperPlugin — Doom of Mokhaiotl prompts/timers + fight recorder (.runelite/doom-helper/recordings)
-      com/wardens/        # WardensHelperPlugin — ToA Wardens: highlights tiles falling boulders and enrage lightning will hit
+      com/wardens/        # WardensHelperPlugin — ToA Wardens: highlights tiles falling boulders and enrage lightning will hit; Nexus warning when thralls can't be cast
       com/cursorlock/     # CursorLockPlugin — hotkey (Ctrl+L) confines the mouse to the RuneLite window via Win32 ClipCursor
       com/blowpipe/       # BlowpipeDartsPlugin — dart count on each blowpipe (toxic/drygore/camphor/ironwood/rosewood), coloured by dart type
       com/maggotking/     # MaggotKingHelperPlugin — Maggot King: icon for last protection prayer (magic/missiles), highlights falling carrion shadows
