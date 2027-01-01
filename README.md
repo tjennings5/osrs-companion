@@ -14,7 +14,7 @@ A curated set of RuneLite plugins packaged as a one-click launcher. Drop the fol
 | **Sailing Steering Arrow** | Steering direction overlay for Sailing |
 | **Spawn Timer** | Ctrl+right-click an NPC to time its respawn at that spot |
 | **Doom Helper** | Prompts and timers for the Doom of Mokhaiotl |
-| **Wardens Helper** | ToA Wardens: highlights the tiles falling boulders and enrage lightning will hit |
+| **Wardens Helper** | ToA Wardens: highlights the tiles falling boulders and enrage lightning will hit, and flashes a warning in the Nexus if you can't cast thralls (spellbook, runes, Book of the Dead) |
 | **Maggot King Helper** | Shows which protection prayer (Magic or Missiles) you had on last, and highlights the falling carrion shadows |
 | **Cursor Lock** | Ctrl+L keeps the mouse inside the RuneLite window |
 | **OSRS MCP Bridge** | Exports live character data — stats, inventory, bank, quests — to a local file for use with an AI assistant. Nothing is sent anywhere; it does nothing unless you set up a reader for it |

@@ -70,4 +70,29 @@ public interface WardensHelperConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "thrallWarning",
+		name = "Thrall warning",
+		description = "Flash the screen red in the Nexus, before the first path, if you can't cast "
+			+ "greater thralls: wrong spellbook, not enough runes, or no Book of the Dead.",
+		position = 5
+	)
+	default boolean thrallWarning()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "thrallCasts",
+		name = "Thrall casts needed",
+		description = "Warn if your rune pouch and inventory hold runes for fewer greater thralls "
+			+ "than this.",
+		position = 6
+	)
+	@Range(min = 1, max = 1000)
+	default int thrallCasts()
+	{
+		return 1;
+	}
 }
